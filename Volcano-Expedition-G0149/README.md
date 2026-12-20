@@ -1,26 +1,67 @@
-# Volcano Expedition — G0149
 
-A two-level, single-screen 2D HTML5 Canvas adventure game.
+# 🌋 Volcano Expedition – G0149
 
-## Goal
-Collect the glowing sample and reach the green exit before the timer ends or the fictional volcanic-activity meter fills.
+An interactive 2D adventure game built using HTML, CSS and JavaScript.
 
-## Controls
-- Move: Arrow keys or W, A, S, D
-- Pause / resume: P
-- Restart: Restart level button
-- Touch: On-screen directional controls on narrow screens
+## 🎮 Game Overview
 
-## Levels
-- Level 1: Static rock barriers, longer timer, introductory movement.
-- Level 2: Shifting rock barriers, shorter timer, faster activity meter.
+Explore a volcanic environment, collect valuable samples and reach the safe exit before time runs out.
 
-## Run locally
-Open `index.html` in a modern browser, or use the VS Code Live Server extension.
+## 🎯 Objectives
 
-## Files
-- `index.html` — page structure and HUD
-- `style.css` — responsive visual design
-- `script.js` — game loop, collision, levels, score, timer and states
+- Collect the glowing volcanic sample.
+- Avoid stationary and moving rock barriers.
+- Reach the green exit safely.
+- Complete both adventure levels.
 
-This is a fictional arcade game. Its activity meter is an abstract gameplay timer, not a real-world volcano model.
+## 🕹️ Controls
+
+| Key | Action |
+|---|---|
+| Arrow Keys | Move player |
+| W, A, S, D | Move player |
+| P | Pause / Resume |
+| Restart Button | Restart level |
+
+## 🌋 Game Features
+
+- Two playable levels.
+- Countdown timer.
+- Volcanic activity meter.
+- Moving obstacles in Level 2.
+- Collision detection.
+- Score tracking.
+- Win and lose screens.
+- Responsive game layout.
+
+## 🛠️ Technologies Used
+
+- HTML5
+- CSS3
+- JavaScript
+- HTML Canvas API
+- Git and GitHub
+
+## 📁 Project Structure
+
+- `index.html` – Game structure
+- `style.css` – Game design
+- `script.js` – Game logic
+- `README.md` – Project documentation
+- `PHASES.md` – Development phases
+
+## 🚀 How to Run
+
+1. Download or clone this repository.
+2. Open the project in Visual Studio Code.
+3. Run `index.html` using Live Server.
+4. Start your Volcano Expedition!
+
+## 👩‍💻 Project Information
+
+**Project ID:** G0149  
+**Category:** Adventure  
+**Platform:** Web Browser  
+**Development:** HTML, CSS and JavaScript
+
+---
