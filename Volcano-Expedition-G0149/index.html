@@ -1,69 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#171321">
-  <meta name="description" content="Play Volcano Expedition, a two-level 2D adventure game.">
-  <title>Volcano Expedition | G0149</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volcano Expedition</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="page">
-    <header class="topbar">
-      <div>
-        <p class="eyebrow">ADVENTURE GAME · G0149</p>
-        <h1>Volcano Expedition</h1>
-        <p class="subtitle">Retrieve the sample and reach the exit before the activity meter fills.</p>
-      </div>
-      <div class="level-chip" id="levelChip">LEVEL 1</div>
+
+    <header>
+        <h1>🌋 Volcano Expedition</h1>
+        <p>Retrieve the volcanic sample and reach the exit!</p>
     </header>
 
-    <section class="game-layout" aria-label="Game area">
-      <div class="game-panel">
-        <canvas id="gameCanvas" width="900" height="540" aria-label="Volcano Expedition game. Use arrow keys or WASD to move."></canvas>
-        <div class="mobile-controls" aria-label="Touch controls">
-          <button data-dir="up" aria-label="Move up">▲</button>
-          <div>
-            <button data-dir="left" aria-label="Move left">◀</button>
-            <button data-dir="down" aria-label="Move down">▼</button>
-            <button data-dir="right" aria-label="Move right">▶</button>
-          </div>
-        </div>
-      </div>
+    <main>
+        <section class="game-info">
+            <div>Level: <span id="level">1</span></div>
+            <div>Score: <span id="score">0</span></div>
+            <div>Time: <span id="timer">60</span></div>
+        </section>
 
-      <aside class="side-panel">
-        <h2>Expedition status</h2>
-        <div class="stat"><span>Score</span><strong id="score">0</strong></div>
-        <div class="stat"><span>Time</span><strong id="timer">60</strong></div>
-        <div class="stat"><span>Level</span><strong id="level">1 / 2</strong></div>
-        <div class="meter-label"><span>Volcanic activity</span><strong id="activityText">Low</strong></div>
-        <div class="meter"><div id="activityFill"></div></div>
-        <div class="objective">
-          <h3>Objective</h3>
-          <p id="objectiveText">Collect the glowing sample, then reach the green exit.</p>
-        </div>
-        <div class="legend">
-          <p><span class="dot player"></span> Explorer</p>
-          <p><span class="dot sample"></span> Sample</p>
-          <p><span class="dot exit"></span> Exit</p>
-          <p><span class="dot obstacle"></span> Rock barrier</p>
-        </div>
-        <button id="restartButton" class="restart">Restart level</button>
-        <p class="help">Move: WASD / Arrow keys<br>Pause: P</p>
-      </aside>
-    </section>
+        <canvas id="gameCanvas" width="900" height="500"></canvas>
 
-    <footer>Two-level fictional arcade adventure · Stay inside the play area and collect the sample.</footer>
-  </main>
-  <div id="messageOverlay" class="overlay hidden" role="dialog" aria-live="polite">
-    <div class="message-card">
-      <p class="eyebrow">EXPEDITION UPDATE</p>
-      <h2 id="messageTitle">Level complete!</h2>
-      <p id="messageText"></p>
-      <button id="messageButton" class="restart">Continue</button>
-    </div>
-  </div>
-  <script src="script.js"></script>
+        <button id="restartButton">Restart Game</button>
+
+        <p class="instructions">
+            Move using Arrow Keys or WASD. Press P to pause.
+            Collect the sample and reach the green exit.
+        </p>
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
