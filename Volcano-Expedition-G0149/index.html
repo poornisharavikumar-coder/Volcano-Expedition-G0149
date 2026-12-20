@@ -1,35 +1,86 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Volcano Expedition</title>
+    <title>Volcano Expedition - G0149</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header>
-        <h1>🌋 Volcano Expedition</h1>
-        <p>Retrieve the volcanic sample and reach the exit!</p>
-    </header>
+<header class="topbar">
+    <h1>🌋 Volcano Expedition</h1>
+    <p>Retrieve the volcanic sample and reach the safe exit!</p>
+</header>
 
-    <main>
-        <section class="game-info">
-            <div>Level: <span id="level">1</span></div>
+<main class="game-layout">
+
+    <section class="game-panel">
+
+        <div class="game-info">
+            <div class="level-chip" id="levelChip">LEVEL 1</div>
+            <div>Level: <span id="level">1 / 2</span></div>
             <div>Score: <span id="score">0</span></div>
-            <div>Time: <span id="timer">60</span></div>
-        </section>
+            <div>Time: <span id="timer">60</span>s</div>
+        </div>
 
-        <canvas id="gameCanvas" width="900" height="500"></canvas>
+        <div class="activity-section">
+            <div>
+                Volcanic Activity:
+                <span id="activityText">Low</span>
+            </div>
+            <div class="activity-bar">
+                <div id="activityFill"></div>
+            </div>
+        </div>
 
-        <button id="restartButton">Restart Game</button>
+        <p id="objectiveText">
+            Collect the glowing sample, then reach the green exit.
+        </p>
+
+        <canvas id="gameCanvas" width="900" height="500">
+            Your browser does not support HTML Canvas.
+        </canvas>
+
+        <div class="game-buttons">
+            <button id="restartButton">Restart Level</button>
+        </div>
+
+        <div class="mobile-controls">
+            <button data-dir="up">↑</button>
+            <div>
+                <button data-dir="left">←</button>
+                <button data-dir="down">↓</button>
+                <button data-dir="right">→</button>
+            </div>
+        </div>
 
         <p class="instructions">
-            Move using Arrow Keys or WASD. Press P to pause.
-            Collect the sample and reach the green exit.
+            Arrow Keys / WASD: Move | P: Pause
         </p>
-    </main>
 
-    <script src="script.js"></script>
+    </section>
+
+    <aside class="side-panel">
+        <h2>Mission Guide</h2>
+        <p>1. Find the glowing yellow sample.</p>
+        <p>2. Avoid the volcanic rock barriers.</p>
+        <p>3. Reach the green exit.</p>
+        <p>4. Complete both levels.</p>
+    </aside>
+
+</main>
+
+<div id="messageOverlay" class="message-overlay hidden">
+    <div class="message-box">
+        <h2 id="messageTitle">Mission Update</h2>
+        <p id="messageText"></p>
+        <button id="messageButton">Continue</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
 </body>
 </html>
