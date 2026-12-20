@@ -22,8 +22,10 @@
   const H = canvas.height;
   const keys = new Set();
 
+  // FIVE PLAYABLE LEVELS
   const LEVELS = [
     {
+      name: "Basic Exploration",
       time: 60,
       activityRate: 0.5,
       moving: false,
@@ -38,6 +40,7 @@
       ]
     },
     {
+      name: "Moving Barriers",
       time: 90,
       activityRate: 0.7,
       moving: true,
@@ -45,22 +48,58 @@
       sample: { x: 745, y: 80 },
       exit: { x: 815, y: 465 },
       rocks: [
-        {
-          x: 180, y: 100, w: 115, h: 38,
-          axis: "y", range: 45, speed: 0.65
-        },
-        {
-          x: 350, y: 205, w: 45, h: 145,
-          axis: "x", range: 45, speed: 0.75
-        },
-        {
-          x: 540, y: 95, w: 120, h: 38,
-          axis: "y", range: 40, speed: 0.8
-        },
-        {
-          x: 650, y: 315, w: 48, h: 105,
-          axis: "x", range: 35, speed: 0.7
-        }
+        { x: 180, y: 100, w: 115, h: 38, axis: "y", range: 45, speed: 0.65 },
+        { x: 350, y: 205, w: 45, h: 145, axis: "x", range: 45, speed: 0.75 },
+        { x: 540, y: 95, w: 120, h: 38, axis: "y", range: 40, speed: 0.8 },
+        { x: 650, y: 315, w: 48, h: 105, axis: "x", range: 35, speed: 0.7 }
+      ]
+    },
+    {
+      name: "Rocky Passage",
+      time: 100,
+      activityRate: 0.75,
+      moving: true,
+      player: { x: 75, y: 465 },
+      sample: { x: 750, y: 75 },
+      exit: { x: 815, y: 465 },
+      rocks: [
+        { x: 145, y: 115, w: 125, h: 40, axis: "y", range: 30, speed: 0.9 },
+        { x: 290, y: 250, w: 50, h: 150, axis: "x", range: 35, speed: 0.8 },
+        { x: 430, y: 85, w: 130, h: 40, axis: "y", range: 35, speed: 1 },
+        { x: 570, y: 260, w: 50, h: 145, axis: "x", range: 40, speed: 0.9 },
+        { x: 700, y: 160, w: 100, h: 38, axis: "y", range: 30, speed: 0.8 }
+      ]
+    },
+    {
+      name: "Volcanic Maze",
+      time: 110,
+      activityRate: 0.8,
+      moving: true,
+      player: { x: 75, y: 465 },
+      sample: { x: 760, y: 75 },
+      exit: { x: 815, y: 465 },
+      rocks: [
+        { x: 130, y: 110, w: 130, h: 42, axis: "y", range: 40, speed: 1.1 },
+        { x: 275, y: 220, w: 50, h: 160, axis: "x", range: 45, speed: 1 },
+        { x: 410, y: 90, w: 140, h: 42, axis: "y", range: 45, speed: 1.1 },
+        { x: 550, y: 260, w: 50, h: 150, axis: "x", range: 45, speed: 1 },
+        { x: 690, y: 145, w: 110, h: 42, axis: "y", range: 35, speed: 1.2 }
+      ]
+    },
+    {
+      name: "Final Expedition",
+      time: 120,
+      activityRate: 0.9,
+      moving: true,
+      player: { x: 75, y: 465 },
+      sample: { x: 755, y: 75 },
+      exit: { x: 815, y: 465 },
+      rocks: [
+        { x: 125, y: 100, w: 135, h: 42, axis: "y", range: 45, speed: 1.2 },
+        { x: 270, y: 220, w: 55, h: 160, axis: "x", range: 50, speed: 1.2 },
+        { x: 400, y: 85, w: 145, h: 42, axis: "y", range: 45, speed: 1.3 },
+        { x: 540, y: 255, w: 55, h: 155, axis: "x", range: 50, speed: 1.2 },
+        { x: 680, y: 140, w: 120, h: 42, axis: "y", range: 40, speed: 1.3 }
       ]
     }
   ];
@@ -123,7 +162,7 @@
   function updateHud() {
     scoreEl.textContent = score;
     timerEl.textContent = Math.max(0, Math.ceil(timeLeft));
-    levelEl.textContent = `${levelIndex + 1} / 2`;
+    levelEl.textContent = `${levelIndex + 1} / 5`;
     levelChip.textContent = `LEVEL ${levelIndex + 1}`;
 
     activityFill.style.width =
@@ -164,17 +203,13 @@
 
     const candidateX = { ...player, x: nextX };
 
-    if (!rocks.some(rock =>
-      circleRectCollision(candidateX, rock)
-    )) {
+    if (!rocks.some(rock => circleRectCollision(candidateX, rock))) {
       player.x = nextX;
     }
 
     const candidateY = { ...player, y: nextY };
 
-    if (!rocks.some(rock =>
-      circleRectCollision(candidateY, rock)
-    )) {
+    if (!rocks.some(rock => circleRectCollision(candidateY, rock))) {
       player.y = nextY;
     }
   }
@@ -209,21 +244,21 @@
   function finishLevel() {
     score += Math.max(0, Math.ceil(timeLeft)) * 5;
 
-    if (levelIndex === 0) {
+    if (levelIndex < LEVELS.length - 1) {
       gameState = "between";
 
       showMessage(
-        "Level 1 complete!",
-        "Great work! Level 2 has moving rock barriers. You now have 90 seconds.",
-        "Start level 2"
+        `Level ${levelIndex + 1} complete!`,
+        `Excellent! You completed ${LEVELS[levelIndex].name}. Get ready for ${LEVELS[levelIndex + 1].name}!`,
+        `Start Level ${levelIndex + 2}`
       );
     } else {
       gameState = "won";
 
       showMessage(
-        "Expedition complete!",
-        `You retrieved both samples! Final score: ${score}.`,
-        "Play again"
+        "Expedition Complete!",
+        `Congratulations! You completed all 5 levels. Final score: ${score}.`,
+        "Play Again"
       );
     }
 
@@ -236,11 +271,8 @@
     const data = LEVELS[levelIndex];
 
     elapsedTime += dt;
-
-    // Update moving obstacles.
     updateRocks();
 
-    // Read keyboard controls.
     let dx = 0;
     let dy = 0;
 
@@ -249,7 +281,6 @@
     if (keys.has("arrowup") || keys.has("w")) dy--;
     if (keys.has("arrowdown") || keys.has("s")) dy++;
 
-    // Keep diagonal movement at the same speed.
     if (dx !== 0 && dy !== 0) {
       dx *= Math.SQRT1_2;
       dy *= Math.SQRT1_2;
@@ -260,39 +291,30 @@
       dy * player.speed * dt * 60
     );
 
-    // Update countdown and volcanic activity smoothly.
     timeLeft -= dt;
     activity += data.activityRate * dt;
 
-    // Collect the sample.
     if (
       !sampleCollected &&
-      Math.hypot(
-        player.x - sample.x,
-        player.y - sample.y
-      ) < player.r + sample.r + 3
+      Math.hypot(player.x - sample.x, player.y - sample.y) <
+        player.r + sample.r + 3
     ) {
       sampleCollected = true;
       score += 100;
-
       objectiveText.textContent =
         "Sample secured! Reach the green exit.";
     }
 
-    // Check exit after sample collection.
     if (
       sampleCollected &&
-      Math.hypot(
-        player.x - exit.x,
-        player.y - exit.y
-      ) < player.r + exit.r
+      Math.hypot(player.x - exit.x, player.y - exit.y) <
+        player.r + exit.r
     ) {
       finishLevel();
       updateHud();
       return;
     }
 
-    // Check losing conditions.
     if (timeLeft <= 0 || activity >= 100) {
       timeLeft = Math.max(0, timeLeft);
       activity = Math.min(100, activity);
@@ -300,9 +322,9 @@
       keys.clear();
 
       showMessage(
-        "Expedition ended",
+        "Expedition Ended",
         "The timer or activity limit was reached. Try again!",
-        "Retry level"
+        "Retry Level"
       );
     }
 
@@ -313,7 +335,6 @@
     ctx.fillStyle = "#211b2a";
     ctx.fillRect(0, 0, W, H);
 
-    // Background grid.
     ctx.strokeStyle = "rgba(255,255,255,.045)";
     ctx.lineWidth = 1;
 
@@ -331,7 +352,6 @@
       ctx.stroke();
     }
 
-    // Volcanic glow.
     const glow = ctx.createRadialGradient(
       450, 270, 10,
       450, 270, 210
@@ -351,7 +371,6 @@
 
       ctx.strokeStyle = "#a69aab";
       ctx.lineWidth = 2;
-
       ctx.strokeRect(
         rock.x + 2,
         rock.y + 2,
@@ -389,7 +408,6 @@
     if (sampleCollected) return;
 
     ctx.save();
-
     ctx.shadowColor = "#ffe36e";
     ctx.shadowBlur = 18;
     ctx.fillStyle = "#ffe36e";
@@ -403,13 +421,11 @@
     ctx.font = "12px sans-serif";
     ctx.textAlign = "center";
     ctx.fillText("SAMPLE", sample.x, sample.y - 22);
-
     ctx.restore();
   }
 
   function drawPlayer() {
     ctx.save();
-
     ctx.shadowColor = "#7bc8ff";
     ctx.shadowBlur = 14;
     ctx.fillStyle = "#7bc8ff";
@@ -443,7 +459,7 @@
   }
 
   function drawPauseScreen() {
-    ctx.fillStyle = "#0b0812aa";
+    ctx.fillStyle = "rgba(11,8,18,0.7)";
     ctx.fillRect(0, 0, W, H);
 
     ctx.fillStyle = "#fff";
@@ -470,7 +486,7 @@
 
   function handleMessageButton() {
     if (gameState === "between") {
-      levelIndex = 1;
+      levelIndex++;
       loadLevel(levelIndex);
       return;
     }
@@ -516,25 +532,18 @@
       gameState =
         gameState === "playing" ? "paused" : "playing";
 
-      if (gameState === "paused") {
-        keys.clear();
-      }
-
+      if (gameState === "paused") keys.clear();
       return;
     }
 
-    if (gameState === "playing") {
-      keys.add(key);
-    }
+    if (gameState === "playing") keys.add(key);
   });
 
   document.addEventListener("keyup", event => {
     keys.delete(event.key.toLowerCase());
   });
 
-  window.addEventListener("blur", () => {
-    keys.clear();
-  });
+  window.addEventListener("blur", () => keys.clear());
 
   restartButton.addEventListener("click", () => {
     loadLevel(levelIndex);
@@ -542,7 +551,6 @@
 
   messageButton.addEventListener("click", handleMessageButton);
 
-  // Mobile controls.
   document.querySelectorAll(".mobile-controls button")
     .forEach(button => {
       const keyMap = {
@@ -553,26 +561,19 @@
       };
 
       const key = keyMap[button.dataset.dir];
-
       if (!key) return;
 
       button.addEventListener("pointerdown", event => {
         event.preventDefault();
-
-        if (gameState === "playing") {
-          keys.add(key);
-        }
+        if (gameState === "playing") keys.add(key);
       });
 
       ["pointerup", "pointerleave", "pointercancel"]
         .forEach(type => {
-          button.addEventListener(type, () => {
-            keys.delete(key);
-          });
+          button.addEventListener(type, () => keys.delete(key));
         });
     });
 
   loadLevel(0);
   requestAnimationFrame(frame);
 })();
-
